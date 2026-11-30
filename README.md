@@ -1,59 +1,81 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Sistem Informasi Perpustakaan (Back-End & RESTful API)
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Proyek Ujian Tengah Semester (UTS) Mata Kuliah Pemrograman Web / Pengembangan Aplikasi Web — Sistem Informasi Perpustakaan berbasis **Laravel 11** dengan arsitektur **RESTful API** dan autentikasi **Laravel Sanctum**.
 
-## About Laravel
+## Identitas & Pembagian Tugas Anggota Kelompok
+1. **Cintika Ayu Bella Sampe Toding** (`IK2511051`) — Inisiasi Proyek, Konfigurasi GitHub, & Pengujian API (Postman)
+2. **Aqilah Nadyafalisa** (`IK2511013`) — Perancangan Skema Database (Migrations), Relasi Model, Seeder, & Diagram ERD
+3. **Alif Mubarak** (`IK2511056`) — Autentikasi Laravel Sanctum & Role-Based Access Control (Admin & Petugas)
+4. **Gabriella Elyazar Palumpun** (`IK2511053`) — Manajemen Master Data (CRUD Kategori & Buku)
+5. **Inggrid Carolina** (`IK2511052`) — Manajemen Anggota, Transaksi Sirkulasi (Peminjaman/Pengembalian), & Laporan UTS
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Struktur Database (6 Tabel Utama)
+1. `users` — Menyimpan data akun pengguna (`admin` dan `petugas`).
+2. `categories` — Menyimpan kategori buku perpustakaan.
+3. `books` — Menyimpan data katalog buku beserta jumlah stok (`stock`).
+4. `members` — Menyimpan data anggota perpustakaan.
+5. `loans` — Menyimpan header transaksi peminjaman dan pengembalian buku.
+6. `loan_items` — Menyimpan rincian buku dan jumlah eksemplar pada setiap transaksi peminjaman.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Panduan Instalasi Lokal
+1. *Clone* repositori ini ke komputer lokal:
+   ```bash
+   git clone https://github.com
+   cd Sistem-Informasi-Perpustakaan
+   ```
+2. Instal dependensi PHP menggunakan Composer:
+   ```bash
+   composer install
+   ```
+3. Salin file konfigurasi lingkungan dan buat *application key*:
+   ```bash
+   cp .env.example .env
+   php artisan key:generate
+   ```
+4. Buat database baru bernama `db_perpustakaan2` di MySQL/phpMyAdmin, lalu sesuaikan pengaturan `DB_DATABASE` pada file `.env`.
+5. Jalankan migrasi tabel sekaligus mengisi data uji awal (*seeder*):
+   ```bash
+   php artisan migrate --seed
+   ```
+6. Jalankan server pengembangan lokal:
+   ```bash
+   php artisan serve
+   ```
+   API dapat diakses melalui alamat `http://127.0.0`.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## Akun Uji Default (Seeder)
+* **Role Admin:**
+  * Email: `admin@perpus.test`
+  * Password: `password123`
+* **Role Petugas:**
+  * Email: `petugas@perpus.test`
+  * Password: `password123`
 
-## Learning Laravel
+## Daftar Endpoint RESTful API
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+| Method | Endpoint | Hak Akses | Keterangan |
+| :--- | :--- | :--- | :--- |
+| `POST` | `/api/login` | Publik | Login pengguna dan menghasilkan Bearer Token |
+| `POST` | `/api/logout` | Admin, Petugas | Menghapus token akses yang sedang aktif |
+| `GET` | `/api/categories` | Admin, Petugas | Menampilkan seluruh daftar kategori buku |
+| `GET` | `/api/categories/{id}` | Admin, Petugas | Menampilkan detail satu kategori buku |
+| `POST` | `/api/categories` | Admin | Menambahkan kategori buku baru |
+| `PUT` | `/api/categories/{id}` | Admin | Memperbarui data kategori buku |
+| `DELETE` | `/api/categories/{id}` | Admin | Menghapus data kategori buku |
+| `GET` | `/api/books` | Admin, Petugas | Menampilkan seluruh daftar buku beserta kategorinya |
+| `GET` | `/api/books/{id}` | Admin, Petugas | Menampilkan detail satu buku |
+| `POST` | `/api/books` | Admin | Menambahkan data buku baru |
+| `PUT` | `/api/books/{id}` | Admin | Memperbarui data buku |
+| `DELETE` | `/api/books/{id}` | Admin | Menghapus data buku |
+| `GET` | `/api/members` | Admin, Petugas | Menampilkan seluruh daftar anggota perpustakaan |
+| `POST` | `/api/members` | Admin, Petugas | Mendaftarkan anggota perpustakaan baru |
+| `PUT` | `/api/members/{id}` | Admin, Petugas | Memperbarui data anggota perpustakaan |
+| `DELETE` | `/api/members/{id}` | Admin, Petugas | Menghapus data anggota perpustakaan |
+| `GET` | `/api/loans` | Admin, Petugas | Menampilkan riwayat seluruh transaksi peminjaman |
+| `POST` | `/api/loans` | Admin, Petugas | Mencatat transaksi peminjaman & memotong stok otomatis |
+| `PATCH` | `/api/loans/{id}/return` | Admin, Petugas | Memproses pengembalian buku & memulihkan stok otomatis |
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
-
-## Laravel Sponsors
-
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
-
-### Premium Partners
-
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
-
-## Contributing
-
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
-
-## Code of Conduct
-
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
-
-## Security Vulnerabilities
-
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
-
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+## Aturan Bisnis Utama
+1. **Otorisasi Berbasis Peran (RBAC):** Hanya pengguna dengan peran `admin` yang diizinkan menambah, mengubah, atau menghapus data master (`categories` dan `books`). Pengguna dengan peran `petugas` hanya dapat membaca katalog serta mengelola anggota dan transaksi sirkulasi.
+2. **Validasi & Pengurangan Stok Otomatis:** Saat transaksi peminjaman (`POST /api/loans`) dibuat, sistem memeriksa ketersediaan stok tiap buku. Jika stok mencukupi, stok otomatis berkurang sesuai jumlah pinjam menggunakan *database transaction*. Jika stok kurang, sistem menolak transaksi dengan kode status `422 Unprocessable Content`.
+3. **Pemulihan Stok Otomatis:** Saat transaksi pengembalian (`PATCH /api/loans/{id}/return`) diproses, status transaksi berubah menjadi `returned`, tanggal kembali tercatat otomatis, dan stok seluruh buku yang dipinjam otomatis bertambah kembali.
