@@ -6,7 +6,7 @@ Proyek Ujian Tengah Semester (UTS) Mata Kuliah Pemrograman Web / Pengembangan Ap
 1. **Cintika Ayu Bella Sampe Toding** (`IK2511051`) — Inisiasi Proyek, Konfigurasi GitHub, & Pengujian API (Postman)
 2. **Aqilah Nadyafalisa** (`IK2511013`) — Perancangan Skema Database (Migrations), Relasi Model, Seeder, & Diagram ERD
 3. **Alif Mubarak** (`IK2511056`) — Autentikasi Laravel Sanctum & Role-Based Access Control (Admin & Petugas)
-4. **Gabriella Elyazar** (`IK2511053`) — Manajemen Master Data (CRUD Kategori & Buku)
+4. **Gabriella Elyazar Palumpun** (`IK2511053`) — Manajemen Master Data (CRUD Kategori & Buku)
 5. **Inggrid Carolina** (`IK2511052`) — Manajemen Anggota, Transaksi Sirkulasi (Peminjaman/Pengembalian), & Laporan UTS
 
 ## Struktur Database (6 Tabel Utama)
